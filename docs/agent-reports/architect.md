@@ -33,7 +33,8 @@ Run on 2026-12-19 in the container (Node v26.15.1, pnpm 12.30.1):
 - CI workflow mirrors these steps on GitHub Actions (Node 22, pnpm 12).
 
 ### Open Issues
-1. **AGENTS.md not written** — the write was blocked by the protected-agent-instruction-file policy (no user consent available in headless run). The working agreement it would carry is summarized in `ARCHITECTURE.md` §11 (wave boundaries) and `TASKS.md`; an operator should either approve the file or delegate its creation to a card with consent.
-2. Node in this container is v26, not 22 LTS. CI pins Node 22, which is the compatibility floor; if v26-specific behavior matters, add a CI matrix entry later.
-3. Smoke tests are placeholders by design — Wave 1 (card t_7a29e1cd) replaces them with real suites and golden-file compiler tests.
-4. `apps/web` has no PixiJS/CodeMirror deps yet — deliberately deferred to Wave 2 (W2-A) per TASKS.md to keep the M1 baseline minimal.
+1. **Push to main is pending user approval** — commit `bb8c2a5` exists locally on `main` in `/opt/data/repos/botarena-code-battles`, but `git push origin main` was blocked by the single-query approval policy (remote writes require a present approver). The task is blocked until the user approves the push or sets `approvals.single_query_mode: approve` in config.yaml. Wave 1 (t_7a29e1cd) should branch from the local main or wait for the remote push.
+2. **AGENTS.md not written** — the write was blocked by the protected-agent-instruction-file policy (no user consent available in headless run). The working agreement it would carry is summarized in `ARCHITECTURE.md` §11 (wave boundaries) and `TASKS.md`; an operator should either approve the file or delegate its creation to a card with consent.
+3. Node in this container is v26, not 22 LTS. CI pins Node 22, which is the compatibility floor; if v26-specific behavior matters, add a CI matrix entry later.
+4. Smoke tests are placeholders by design — Wave 1 (card t_7a29e1cd) replaces them with real suites and golden-file compiler tests.
+5. `apps/web` has no PixiJS/CodeMirror deps yet — deliberately deferred to Wave 2 (W2-A) per TASKS.md to keep the M1 baseline minimal.
