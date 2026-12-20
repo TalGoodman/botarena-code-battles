@@ -4,4 +4,5 @@ One row per agent report. Newest entries on top.
 
 | Date | Card | Task | Agent | Report |
 |---|---|---|---|---|
+| 2026-12-20 | M1 Card 2 — Wave 1: Core Engine (lang, vm, sim) | t_7a29e1cd | coder | [coder-wave1.md](./coder-wave1.md) |
 | 2026-12-19 | M1 Card 1 — Environment Bootstrap, Architecture & Scaffold | t_49d197ac | architect | [architect.md](./architect.md) |
