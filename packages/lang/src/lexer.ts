@@ -35,7 +35,7 @@ export interface LexResult {
 const KEYWORDS = new Set(['let', 'if', 'else', 'while', 'fn', 'return', 'true', 'false']);
 
 /** Two-char operators first so '==' never lexes as two '='. */
-const OPERATORS = ['||', '&&', '==', '!=', '<=', '>=', '<', '>', '+', '-', '*', '/', '%', '!'];
+const OPERATORS = ['||', '&&', '==', '!=', '<=', '>=', '<', '>', '+', '-', '*', '/', '%', '!', '='];
 
 function isDigit(ch: string): boolean {
   return ch >= '0' && ch <= '9';

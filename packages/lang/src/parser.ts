@@ -45,6 +45,7 @@ class ParseError extends Error {
 
   constructor(code: 'E2001' | 'E2002' | 'E2003', name: string, message: string, line: number, column: number) {
     super(message);
+    this.name = name; // override Error.name so diagnostics carry the locked name
     this.code = code;
     this.line = line;
     this.column = column;

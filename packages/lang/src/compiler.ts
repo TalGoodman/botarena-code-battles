@@ -151,6 +151,15 @@ class Compiler {
         case 'block':
           this.collectDecls(s.body);
           break;
+        case 'if':
+          // v0 scope is flat per function: lets nested in control-flow bodies
+          // still get one global slot (checker rejects duplicates).
+          this.collectDecls(s.then);
+          if (s.else) this.collectDecls(s.else);
+          break;
+        case 'while':
+          this.collectDecls(s.body);
+          break;
         default:
           break;
       }
@@ -165,6 +174,13 @@ class Compiler {
           if (!this.cur.slots.has(s.name)) this.cur.slots.set(s.name, this.cur.slots.size);
           break;
         case 'block':
+          this.collectSlots(s.body);
+          break;
+        case 'if':
+          this.collectSlots(s.then);
+          if (s.else) this.collectSlots(s.else);
+          break;
+        case 'while':
           this.collectSlots(s.body);
           break;
         case 'fn':

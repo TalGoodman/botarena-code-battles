@@ -1,0 +1,378 @@
+{
+  "magic": "BOTSC",
+  "version": 1,
+  "constants": [
+    {
+      "kind": "number",
+      "value": 45
+    },
+    {
+      "kind": "number",
+      "value": 10
+    },
+    {
+      "kind": "number",
+      "value": 2
+    },
+    {
+      "kind": "number",
+      "value": 0
+    },
+    {
+      "kind": "number",
+      "value": 4
+    },
+    {
+      "kind": "number",
+      "value": 15
+    }
+  ],
+  "globals": [
+    {
+      "name": "e",
+      "id": 0
+    },
+    {
+      "name": "near",
+      "id": 1
+    },
+    {
+      "name": "far",
+      "id": 2
+    },
+    {
+      "name": "half",
+      "id": 3
+    }
+  ],
+  "functions": [
+    {
+      "id": 0,
+      "name": null,
+      "paramCount": 0,
+      "localCount": 0,
+      "code": [
+        {
+          "op": "CALL_BUILTIN",
+          "args": [
+            4,
+            0
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "CALL_BUILTIN",
+          "args": [
+            0,
+            1
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "CALL",
+          "args": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "CALL",
+          "args": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "DIV",
+          "args": []
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "CALL",
+          "args": [
+            2,
+            0
+          ]
+        },
+        {
+          "op": "POP",
+          "args": []
+        },
+        {
+          "op": "CALL",
+          "args": [
+            3,
+            0
+          ]
+        },
+        {
+          "op": "POP",
+          "args": []
+        },
+        {
+          "op": "HALT",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "distance",
+      "paramCount": 2,
+      "localCount": 2,
+      "code": [
+        {
+          "op": "LOAD_LOCAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "LOAD_LOCAL",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "SUB",
+          "args": []
+        },
+        {
+          "op": "STORE_LOCAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "LOAD_LOCAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "LT",
+          "args": []
+        },
+        {
+          "op": "JUMP_IF_FALSE",
+          "args": [
+            11
+          ]
+        },
+        {
+          "op": "LOAD_LOCAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "NEG",
+          "args": []
+        },
+        {
+          "op": "RETURN",
+          "args": []
+        },
+        {
+          "op": "LOAD_LOCAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "RETURN",
+          "args": []
+        },
+        {
+          "op": "RETURN",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "patrol",
+      "paramCount": 0,
+      "localCount": 0,
+      "code": [
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "CALL_BUILTIN",
+          "args": [
+            0,
+            1
+          ]
+        },
+        {
+          "op": "STORE_LOCAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "LOAD_LOCAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "GT",
+          "args": []
+        },
+        {
+          "op": "JUMP_IF_FALSE",
+          "args": [
+            10
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "CALL_BUILTIN",
+          "args": [
+            1,
+            1
+          ]
+        },
+        {
+          "op": "POP",
+          "args": []
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            5
+          ]
+        },
+        {
+          "op": "CALL_BUILTIN",
+          "args": [
+            2,
+            1
+          ]
+        },
+        {
+          "op": "POP",
+          "args": []
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "CALL_BUILTIN",
+          "args": [
+            3,
+            1
+          ]
+        },
+        {
+          "op": "POP",
+          "args": []
+        },
+        {
+          "op": "RETURN",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "noValue",
+      "paramCount": 0,
+      "localCount": 0,
+      "code": [
+        {
+          "op": "RETURN",
+          "args": []
+        },
+        {
+          "op": "RETURN",
+          "args": []
+        }
+      ]
+    }
+  ],
+  "entryFunctionId": 0,
+  "maxStack": 2
+}

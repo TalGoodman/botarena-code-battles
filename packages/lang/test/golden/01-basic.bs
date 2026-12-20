@@ -1,0 +1,15 @@
+// Basic declarations, arithmetic, comparisons, boolean logic.
+let health = 100;
+let mana = health - 20;
+let ratio = mana / health;
+let ok = mana > 0 && ratio < 1;
+let notOk = !ok;
+let neg = -mana;
+let remainder = health % 7;
+let eq = mana == health;
+let neq = mana != health;
+let le = mana <= 100;
+let ge = mana >= 100;
+let orElse = ok || notOk;
+let pi = 3.14159;
+let zero = 0;

@@ -71,6 +71,8 @@ class Checker {
   private globals = new Set<string>();
   /** Top-level function names — the only callable user identifiers in v0. */
   private fnNames = new Set<string>();
+  /** Function declarations actually encountered (distinct from hoisted names). */
+  private fnDeclared = new Set<string>();
   /** Locals visible in the function currently being checked. */
   private locals = new Set<string>();
   private localCount = 0;
@@ -177,12 +179,12 @@ class Checker {
       );
       return;
     }
-    if (!this.globals.has(stmt.name)) {
-      // Unreachable given hoisting pre-registration, but keep the invariant.
-      this.globals.add(stmt.name);
-    } else {
+    if (this.fnDeclared.has(stmt.name)) {
       this.error('E3001', 'DUPLICATE_DECLARATION', `'${stmt.name}' already declared at top level`, stmt.line, stmt.column);
       // Continue checking the body anyway (params are still locals).
+    } else {
+      this.fnDeclared.add(stmt.name);
+      this.globals.add(stmt.name); // already hoisted; keep the invariant explicit
     }
     this.fnNames.add(stmt.name);
 
