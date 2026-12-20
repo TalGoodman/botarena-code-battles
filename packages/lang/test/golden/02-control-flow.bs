@@ -1,0 +1,16 @@
+// if/else chains and while loops.
+let x = 10;
+if (x > 5) {
+  let big = 1;
+} else if (x > 0) {
+  let medium = 2;
+} else {
+  let small = 3;
+}
+let i = 0;
+while (i < 3) {
+  let step = i + 1;
+}
+while (false) {
+  let never = 1;
+}

@@ -1,0 +1,274 @@
+{
+  "magic": "BOTSC",
+  "version": 1,
+  "constants": [
+    {
+      "kind": "number",
+      "value": 10
+    },
+    {
+      "kind": "number",
+      "value": 5
+    },
+    {
+      "kind": "number",
+      "value": 1
+    },
+    {
+      "kind": "number",
+      "value": 0
+    },
+    {
+      "kind": "number",
+      "value": 2
+    },
+    {
+      "kind": "number",
+      "value": 3
+    },
+    {
+      "kind": "boolean",
+      "value": false
+    }
+  ],
+  "globals": [
+    {
+      "name": "x",
+      "id": 0
+    },
+    {
+      "name": "big",
+      "id": 1
+    },
+    {
+      "name": "medium",
+      "id": 2
+    },
+    {
+      "name": "small",
+      "id": 3
+    },
+    {
+      "name": "i",
+      "id": 4
+    },
+    {
+      "name": "step",
+      "id": 5
+    },
+    {
+      "name": "never",
+      "id": 6
+    }
+  ],
+  "functions": [
+    {
+      "id": 0,
+      "name": null,
+      "paramCount": 0,
+      "localCount": 0,
+      "code": [
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "GT",
+          "args": []
+        },
+        {
+          "op": "JUMP_IF_FALSE",
+          "args": [
+            9
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "JUMP",
+          "args": [
+            18
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "GT",
+          "args": []
+        },
+        {
+          "op": "JUMP_IF_FALSE",
+          "args": [
+            16
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "JUMP",
+          "args": [
+            18
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            5
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            5
+          ]
+        },
+        {
+          "op": "LT",
+          "args": []
+        },
+        {
+          "op": "JUMP_IF_FALSE",
+          "args": [
+            29
+          ]
+        },
+        {
+          "op": "LOAD_GLOBAL",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "ADD",
+          "args": []
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            5
+          ]
+        },
+        {
+          "op": "JUMP",
+          "args": [
+            20
+          ]
+        },
+        {
+          "op": "PUSH_FALSE",
+          "args": []
+        },
+        {
+          "op": "JUMP_IF_FALSE",
+          "args": [
+            34
+          ]
+        },
+        {
+          "op": "PUSH_CONST",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "STORE_GLOBAL",
+          "args": [
+            6
+          ]
+        },
+        {
+          "op": "JUMP",
+          "args": [
+            29
+          ]
+        },
+        {
+          "op": "HALT",
+          "args": []
+        }
+      ]
+    }
+  ],
+  "entryFunctionId": 0,
+  "maxStack": 2
+}

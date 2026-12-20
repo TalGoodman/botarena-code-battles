@@ -1,0 +1,25 @@
+// User functions, recursion-free helpers, and the five built-ins.
+fn distance(a, b) {
+  let d = a - b;
+  if (d < 0) {
+    return -d;
+  }
+  return d;
+}
+fn patrol() {
+  let d = scan(0);
+  if (d > 0) {
+    move(4);
+  }
+  turn(15);
+  fire(2);
+}
+fn noValue() {
+  return;
+}
+let e = energy();
+let near = scan(45);
+let far = distance(e, near);
+let half = distance(far, 10) / 2;
+patrol();
+noValue();
