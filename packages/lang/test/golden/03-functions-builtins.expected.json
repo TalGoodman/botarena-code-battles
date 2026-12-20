@@ -173,10 +173,10 @@
       ]
     },
     {
-      "id": 2,
+      "id": 1,
       "name": "distance",
       "paramCount": 2,
-      "localCount": 2,
+      "localCount": 3,
       "code": [
         {
           "op": "LOAD_LOCAL",
@@ -253,10 +253,10 @@
       ]
     },
     {
-      "id": 3,
+      "id": 2,
       "name": "patrol",
       "paramCount": 0,
-      "localCount": 0,
+      "localCount": 1,
       "code": [
         {
           "op": "PUSH_CONST",
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 3,
       "name": "noValue",
       "paramCount": 0,
       "localCount": 0,

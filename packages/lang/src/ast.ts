@@ -61,6 +61,14 @@ export interface BlockStmt {
   column: number;
 }
 
+export interface AssignStmt {
+  kind: 'assign';
+  name: string;
+  value: Expr;
+  line: number;
+  column: number;
+}
+
 export interface ExprStmt {
   kind: 'expr';
   expr: Expr;
@@ -75,6 +83,7 @@ export type Stmt =
   | WhileStmt
   | ReturnStmt
   | BlockStmt
+  | AssignStmt
   | ExprStmt;
 
 export interface ProgramAst {

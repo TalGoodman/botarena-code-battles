@@ -296,6 +296,22 @@ class Parser {
 
   private parseExprStatement(): Stmt {
     const expr = this.parseExpr();
+    // Assignment statement: `name = <expr>` (a lone `=`; `==` lexes as one token).
+    if (this.at('OP', '=')) {
+      this.advance(); // consume '='
+      if (expr.kind !== 'ident') {
+        throw new ParseError(
+          'E2002',
+          'EXPECTED',
+          'invalid assignment target — expected a variable name on the left of `=`',
+          expr.line,
+          expr.column,
+        );
+      }
+      this.skipNewlines();
+      const value = this.parseExpr();
+      return { kind: 'assign', name: expr.name, value, line: expr.line, column: expr.column };
+    }
     return { kind: 'expr', expr, line: expr.line, column: expr.column };
   }
 

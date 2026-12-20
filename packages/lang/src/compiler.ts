@@ -110,10 +110,13 @@ class Compiler {
       this.genStmts(decl.body);
       this.emit('RETURN'); // implicit void return at end of body
       this.finishFunction({
-        id: this.functions.length + 1,
+        // id must equal the array position: the VM indexes functions[fnId].
+        id: this.functions.length,
         name: decl.name,
         paramCount: decl.params.length,
-        localCount: slot,
+        // collectSlots added every `let` in the body (incl. nested blocks) after
+        // the params, so slots.size is the true local count.
+        localCount: this.cur.slots.size,
       });
       this.inFunction = false;
     }
@@ -306,6 +309,27 @@ class Compiler {
       case 'block':
         this.genStmts(stmt.body);
         return;
+      case 'assign': {
+        this.genExpr(stmt.value);
+        // Resolve like a read: function-local slot first, then top-level global.
+        if (this.inFunction) {
+          const slot = this.cur.slots.get(stmt.name);
+          if (slot !== undefined) {
+            this.emit('STORE_LOCAL', [slot]);
+            this.cur.depth--;
+            this.touch();
+            return;
+          }
+        }
+        const id = this.globalIndex.get(stmt.name);
+        if (id === undefined) {
+          throw new Error(`compiler: unresolvable assignment target '${stmt.name}'`);
+        }
+        this.emit('STORE_GLOBAL', [id]);
+        this.cur.depth--;
+        this.touch();
+        return;
+      }
       case 'expr':
         this.genExpr(stmt.expr);
         this.emit('POP');

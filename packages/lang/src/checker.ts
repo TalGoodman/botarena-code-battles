@@ -33,6 +33,7 @@
 
 import type { CompileDiagnostic } from './bytecode.js';
 import type {
+  AssignStmt,
   Expr,
   FuncDeclStmt,
   IfStmt,
@@ -124,6 +125,9 @@ class Checker {
       case 'block':
         this.statements(stmt.body);
         return;
+      case 'assign':
+        this.assignStmt(stmt);
+        return;
       case 'expr':
         this.expr(stmt.expr);
         return;
@@ -159,6 +163,26 @@ class Checker {
     const t = this.expr(stmt.init);
     if (t === 'void') {
       this.error('E3006', 'VOID_USED_AS_VALUE', 'cannot use result of a void builtin as a value', stmt.init.line, stmt.init.column);
+    }
+  }
+
+  private assignStmt(stmt: AssignStmt): void {
+    if (BUILTIN_NAMES.includes(stmt.name)) {
+      this.error('E3001', 'DUPLICATE_DECLARATION', `'${stmt.name}' is a builtin function and cannot be assigned`, stmt.line, stmt.column);
+      this.expr(stmt.value);
+      return;
+    }
+    // Assignment targets resolve like reads: function locals first, then top-level
+    // globals (v0 does not check assigned types — unknown flows through).
+    const declared = this.inFunction
+      ? this.locals.has(stmt.name) || this.globals.has(stmt.name)
+      : this.globals.has(stmt.name);
+    if (!declared) {
+      this.error('E3003', 'UNKNOWN_IDENTIFIER', `'${stmt.name}' is not declared`, stmt.line, stmt.column);
+    }
+    const t = this.expr(stmt.value);
+    if (t === 'void') {
+      this.error('E3006', 'VOID_USED_AS_VALUE', 'cannot assign result of a void builtin', stmt.value.line, stmt.value.column);
     }
   }
 
