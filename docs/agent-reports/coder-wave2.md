@@ -62,11 +62,11 @@ Wave 2 gate, all green on head `2b2fd05` after `pnpm install --frozen-lockfile`:
 | Dev server | `pnpm --filter @botarena/web dev` + curl | ✓ HTTP 200, `<title>BotArena</title>` |
 | Sample bots | compile + 6 pairwise matches | ✓ 0 diagnostics, no `bot_error`, deterministic replays |
 | Language reference | freshness test | ✓ in sync with `BUILTINS` + ARCHITECTURE.md §4.2/§4.4 |
-| CI | GitHub Actions `verify` on PR | see PR checks (workflow: frozen-lockfile install + typecheck + build + test) |
+| CI | GitHub Actions `verify` on PR #2 | ✓ green (41s) |
 
 ### Open Issues
 
-- **CI status on the new PR** must be confirmed green by the reviewer card (t_ceb64fb5); the workflow mirrors the locally-green gate commands.
+- **CI is green on PR #2** (`verify`, 41s); the reviewer card (t_ceb64fb5) should still re-confirm before merging.
 - **v0 type-checking limits are by design** (ARCHITECTURE.md §4.3): assignment and parameter types are not checked until v1 hardening; `E3008` is reserved and never emitted (codegen bugs throw instead). Both are documented in the language reference, not bugs.
 - **No browser E2E** for the web app — M1 scope is unit tests + dev-server smoke (TASKS.md §12 excludes debugger/replay UI hardening); PixiJS rendering is covered indirectly via render-state/match-controller unit tests.
 - Two prior runs crashed on context limits after banking their work (runs 19, 20); all banked commits were re-verified green before integration, so no work was lost or trusted blindly.
