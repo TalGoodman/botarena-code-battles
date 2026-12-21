@@ -10,6 +10,7 @@ export type { BinOp, Expr, ProgramAst, Stmt } from './ast.js';
 export { parse } from './parser.js';
 export type { ParseResult } from './parser.js';
 export { check } from './checker.js';
+export { BUILTINS } from './checker.js';
 export type { CheckResult, Type } from './checker.js';
 export { generate } from './compiler.js';
 

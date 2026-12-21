@@ -45,6 +45,7 @@ import {
   type MatchResult,
   type SimEvent,
   type TankState,
+  type TickSnapshot,
   type WallRect,
 } from './types.js';
 
@@ -154,7 +155,13 @@ function rayCircle(
 }
 
 /**
- * Run a full match deterministically (§8).
+ * Deterministic match driver (§8) as a generator over the locked tick pipeline.
+ *
+ * Each `yield` is the post-tick {@link TickSnapshot} (§8.2 shape, plus the §8.4
+ * tick hash); the generator's return value is the final {@link MatchResult}.
+ * `runMatch` and `runMatchStepped` are both thin drivers over this single code
+ * path, so batch execution and animated playback can never diverge — the tick
+ * pipeline below is byte-for-byte the Wave 1 implementation.
  *
  * `programs[i]` is the compiled bot for `config.tanks[i]`. The seeded RNG is
  * threaded through but unused in v0 (no stochastic mechanics yet); it exists so
@@ -171,7 +178,10 @@ function rayCircle(
  * - Spawn grace: a bullet ignores its owner during the first 2 ticks of its
  *   existence (firing tick + next tick), i.e. `tick - spawnTick < 2`.
  */
-export function runMatch(config: MatchConfig, programs: CompiledProgram[]): MatchResult {
+function* matchGenerator(
+  config: MatchConfig,
+  programs: CompiledProgram[],
+): Generator<TickSnapshot, MatchResult, void> {
   if (config.tanks.length !== programs.length) {
     throw new Error(
       `runMatch: config has ${config.tanks.length} tanks but ${programs.length} programs`,
@@ -477,6 +487,17 @@ export function runMatch(config: MatchConfig, programs: CompiledProgram[]): Matc
       endReason = 'tick_limit';
       winnerId = null;
     }
+
+    // Post-tick snapshot for animated playback (Wave 2 addition — §8.2 shape
+    // plus the §8.4 tick hash). Shallow copies keep the snapshot immutable for
+    // the caller; the engine keeps mutating the live state on later ticks.
+    yield {
+      tick,
+      tanks: tanks.map((t) => ({ ...t })),
+      bullets: bullets.map((b) => ({ ...b })),
+      events: [...ctx.events],
+      hash: tickHashes[tickHashes.length - 1]!,
+    };
   }
 
   return {
@@ -486,4 +507,72 @@ export function runMatch(config: MatchConfig, programs: CompiledProgram[]): Matc
     tickHashes,
     events: allEvents,
   };
+}
+
+/**
+ * Incremental driver over {@link matchGenerator} (Wave 2 addition).
+ *
+ * Drives the locked tick pipeline one tick at a time so the web client can
+ * render real snapshots while the match runs. Semantics:
+ * - `step()` advances exactly one tick and returns the post-tick snapshot, or
+ *   `null` once the match is finished (the final tick's snapshot comes from
+ *   the last successful `step()` call).
+ * - `finished` is true once the generator has been exhausted (a subsequent
+ *   `step()` returns `null`).
+ * - `result()` returns the final {@link MatchResult}; calling it before the
+ *   match is over drains the remaining ticks (same result as `runMatch`).
+ */
+export interface MatchStepper {
+  /** Advance exactly one tick; returns the post-tick snapshot, or null if finished. */
+  step(): TickSnapshot | null;
+  /** True once the match has ended (last_stand / all_destroyed / tick limit). */
+  readonly finished: boolean;
+  /** Final result — only meaningful once `finished` is true (earlier calls drain). */
+  result(): MatchResult;
+}
+
+export function runMatchStepped(
+  config: MatchConfig,
+  programs: CompiledProgram[],
+): MatchStepper {
+  const gen = matchGenerator(config, programs);
+  let finished = false;
+  let finalResult: MatchResult | null = null;
+
+  const drain = (): MatchResult => {
+    if (!finished) {
+      let r = gen.next();
+      while (!r.done) r = gen.next();
+      finalResult = r.value;
+      finished = true;
+    }
+    return finalResult!;
+  };
+
+  return {
+    step(): TickSnapshot | null {
+      if (finished) return null;
+      const r = gen.next();
+      if (r.done) {
+        finished = true;
+        finalResult = r.value;
+        return null;
+      }
+      return r.value;
+    },
+    get finished(): boolean {
+      return finished;
+    },
+    result(): MatchResult {
+      return drain();
+    },
+  };
+}
+
+/**
+ * Run a full match deterministically (§8) — drives {@link runMatchStepped} to
+ * completion; identical behavior to the Wave 1 implementation.
+ */
+export function runMatch(config: MatchConfig, programs: CompiledProgram[]): MatchResult {
+  return runMatchStepped(config, programs).result();
 }
