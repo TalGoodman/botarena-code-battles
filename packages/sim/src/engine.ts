@@ -168,9 +168,10 @@ function rayCircle(
  * Wave 2 additions stay replay-safe by construction.
  *
  * Event conventions (Wave 1 decisions, documented):
- * - `budget_exhausted` is emitted on every tick a bot terminates with that
- *   status (§7.3: "the sim emits a budget_exhausted event for observability
- *   only"; a looping bot exhausts its budget every tick).
+ * - `budget_exhausted` is emitted **once per tank, on the tick the budget is
+ *   first exhausted** (§7.3 observability note; tracked by the per-tank
+ *   `budgetNotified` flag). A looping bot that keeps exhausting its budget on
+ *   later ticks is NOT re-emitted.
  * - `bot_error` is emitted on the tick the bot throws; the bot is disabled
  *   for the rest of the match (§8.3 "dead/erroring tanks are skipped").
  * - Bullet-vs-wall/bound absorption emits no event in v0 (SimEvent has no
