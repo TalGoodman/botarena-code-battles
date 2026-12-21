@@ -1,0 +1,14 @@
+// Evader: flees close-range scans, circles erratically, and fires opportunistically.
+while (true) {
+  let front = scan(0);
+  if (front >= 0 && front < 40) {
+    turn(180);
+    move(7);
+  } else {
+    move(4);
+    turn(37);
+  }
+  if (energy() > 60) {
+    fire(1);
+  }
+}

@@ -1,0 +1,11 @@
+// Spiral charger: closes distance in a spiral and fires at point-blank range.
+let t = 0;
+while (t < 400) {
+  let d = scan(0);
+  if (d >= 0 && d < 30) {
+    fire(3);
+  }
+  move(6);
+  turn(11);
+  t = t + 1;
+}

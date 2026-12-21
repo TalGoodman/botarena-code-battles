@@ -1,0 +1,8 @@
+// Static turret: holds position, sweeps its scan radar, and fires at close range.
+while (true) {
+  let d = scan(0);
+  if (d >= 0 && d < 60) {
+    fire(2);
+  }
+  turn(6);
+}
