@@ -1,0 +1,413 @@
+/* BotArena web app — dark UI theme. Class names match app.ts + ui/*.ts. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #22d3ee;
+  --accent-2: #fb923c;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --err: #f87171;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+/* ----- layout (app.ts) ----- */
+
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) minmax(400px, 1.15fr);
+  gap: 12px;
+  padding: 12px;
+  min-height: 100vh;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.col--editor {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.editor-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.slot-tab {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.slot-tab.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.editor-host {
+  flex: 1;
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.editor-host .cm-editor {
+  height: 100%;
+}
+
+.editor-host .cm-editor.cm-focused {
+  outline: 1px solid var(--accent);
+}
+
+/* ----- diagnostics list (editor-panel.ts) ----- */
+
+.diagnostics-host {
+  max-height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagnostics-ok {
+  color: var(--ok);
+  font-size: 12px;
+}
+
+.diagnostic-row {
+  display: grid;
+  grid-template-columns: 56px 68px 1fr;
+  gap: 6px;
+  align-items: baseline;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--err);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.diagnostic-row:hover {
+  border-color: var(--err);
+}
+
+.diagnostic-pos {
+  font-family: var(--mono);
+  color: var(--warn);
+}
+
+.diagnostic-code {
+  font-family: var(--mono);
+  color: var(--err);
+  font-size: 11px;
+}
+
+.diagnostic-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----- main column (app.ts) ----- */
+
+.match-flow {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.match-flow__arena,
+.match-flow__slots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.slot-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot-sample {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.field input[type='number'] {
+  width: 76px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.field select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.arena-host {
+  flex: 1;
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.arena-host canvas {
+  display: block;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.btn {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--play {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.btn--pause {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.btn--run {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tick-counter {
+  font-family: var(--mono);
+  color: var(--muted);
+  margin-left: auto;
+}
+
+/* ----- debug console (debug-console.ts) ----- */
+
+.debug-host {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  overflow-y: auto;
+  max-height: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.debug-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.debug-table th,
+.debug-table td {
+  text-align: left;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.debug-table th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.status-ok {
+  color: var(--ok);
+}
+
+.status-dead {
+  color: var(--err);
+}
+
+.status-warn {
+  color: var(--warn);
+}
+
+.debug-status {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.debug-events-wrap {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.debug-events__title {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.debug-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.debug-events li {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+}
+
+.debug-event-bot {
+  min-width: 110px;
+  color: var(--accent);
+}
+
+.debug-event--bullet_hit {
+  color: var(--warn);
+}
+
+.debug-event--tank_destroyed {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.debug-event--bot_error {
+  color: var(--err);
+}
+
+.debug-event--budget_exhausted {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.match-result {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.match-result__line {
+  font-size: 13px;
+}
+
+.match-result__hashes {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+/* ----- banner (app.ts) ----- */
+
+.banner {
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner--info {
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.banner--ok {
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+}
+
+.banner--error {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid var(--err);
+  color: var(--err);
+}
