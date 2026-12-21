@@ -1,0 +1,17 @@
+// Scanner sniper: samples the scan arc and fires heavy shots when a target is in range.
+while (true) {
+  let d1 = scan(0);
+  let d2 = scan(45);
+  let d3 = scan(-45);
+  if (d1 >= 0 && d1 < 150) {
+    fire(4);
+  } else if (d2 >= 0 && d2 < 150) {
+    turn(45);
+    fire(4);
+  } else if (d3 >= 0 && d3 < 150) {
+    turn(-45);
+    fire(4);
+  } else {
+    turn(9);
+  }
+}

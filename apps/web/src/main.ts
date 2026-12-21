@@ -1,9 +1,19 @@
 /**
- * STUB — Wave 2 (card: W2-A) replaces this with the PixiJS arena renderer and
- * the CodeMirror 6 BotScript editor. See TASKS.md W2-A.
+ * Entry point: mount the BotArena app into #app. Kept deliberately thin so
+ * app.ts stays importable from tests (jsdom) without touching the DOM root.
  */
-const app = document.getElementById('app');
-if (app) {
-  app.textContent = 'BotArena — scaffold (PixiJS renderer + CodeMirror editor land in Wave 2)';
+import './style.css';
+import { createApp } from './app.js';
+
+const root = document.getElementById('app');
+if (!root) {
+  throw new Error('BotArena: #app root element not found in index.html');
 }
-console.log('BotArena web scaffold booted');
+
+try {
+  createApp({ root });
+} catch (err) {
+  // Last-resort guard: surface boot failures instead of a blank page.
+  root.textContent = `BotArena failed to start: ${err instanceof Error ? err.message : String(err)}`;
+  throw err;
+}

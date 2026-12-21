@@ -50,8 +50,14 @@ export interface CheckResult {
   diagnostics: CompileDiagnostic[];
 }
 
-/** Locked builtin signatures (§6). */
-const BUILTINS: Record<string, { min: number; max: number; arg: Type; ret: Type }> = {
+/**
+ * Locked builtin signatures (§6).
+ *
+ * Exported additively in Wave 2 so the language-reference generator can read
+ * the builtin table from this single source of truth (no hand-maintained
+ * copy). The table itself is unchanged; existing signatures are frozen.
+ */
+export const BUILTINS: Record<string, { min: number; max: number; arg: Type; ret: Type }> = {
   scan: { min: 1, max: 1, arg: 'number', ret: 'number' },
   move: { min: 1, max: 1, arg: 'number', ret: 'void' },
   turn: { min: 1, max: 1, arg: 'number', ret: 'void' },

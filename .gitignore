@@ -20,3 +20,6 @@ coverage/
 # editor / OS
 .DS_Store
 *.swp
+
+# git worktrees (Wave 2 parallel subagents)
+.worktrees/
