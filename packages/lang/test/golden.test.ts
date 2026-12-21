@@ -13,7 +13,7 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), 'golden');
 const update = process.env.UPDATE_GOLDEN === '1';
 
 const sources = readdirSync(dir)
-  .filter((f) => f.endsWith('.bs'))
+  .filter((f) => f.endsWith('.bot'))
   .sort();
 
 describe('compiler golden files', () => {
@@ -32,7 +32,7 @@ describe('compiler golden files', () => {
       const serialized = JSON.stringify(program, null, 2) + '\n';
       // Determinism: compiling the same source twice in-process is identical.
       expect(JSON.stringify(compile(source).program, null, 2) + '\n').toBe(serialized);
-      const expectedPath = join(dir, file.replace(/\.bs$/, '.expected.json'));
+      const expectedPath = join(dir, file.replace(/\.bot$/, '.golden.json'));
       if (update) {
         writeFileSync(expectedPath, serialized);
       } else {

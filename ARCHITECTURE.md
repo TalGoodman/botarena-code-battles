@@ -330,7 +330,8 @@ Execution model (the critical semantics):
 2. Each tick the sim calls `run(budget)`. Execution resumes from the saved `(functionId, pc, stack,
    locals, call stack)` state — bots are written as long-running `while(true)` loops.
 3. `budget_exhausted` is a **normal per-tick termination, not an error**: the bot resumes next tick.
-   The sim emits a `budget_exhausted` event for observability only.
+   The sim emits a `budget_exhausted` event for observability only — **once per tank, on the tick it
+   first occurs** (a looping bot is not re-emitted every tick; the event marks the first exhaustion).
 4. `halted` (top-level RETURN/HALT/EOF of code) ⇒ bot is done; subsequent `run()` calls return
    `{status:'halted', instructionsExecuted:0}` immediately.
 5. `error` ⇒ bot is **disabled for the rest of the match** (sim emits `bot_error` event). Errors:
@@ -386,7 +387,10 @@ export interface TankState {
   energy: number;              // fixed-point
   alive: boolean;
   fireCooldown: number;        // ticks remaining
-  botHash: string;             // fnv1a32 hex of bot source (for replay identity)
+  botHash: string;             // fnv1a32(JSON.stringify(compiledProgram)) hex — replay identity.
+                               // runMatch's locked signature receives compiled programs, not source
+                               // text, so the hash identifies the compiled program that ran. It is
+                               // not part of the tick hash (§8.4); determinism/replay unaffected.
 }
 export interface BulletState {
   id: number; x: number; y: number; vx: number; vy: number; // fixed-point
@@ -432,8 +436,13 @@ For tick `t = 1..tickLimit`:
 4. **Regen phase**: `energy = min(maxEnergy, energy + ENERGY_REGEN_PER_TICK)` for alive tanks.
    Decrement `fireCooldown`.
 5. **Hash phase**: compute tick hash (§8.4), append `TickSnapshot` to the replay.
-6. **End check**: survivors ≤ 1 ⇒ end (`last_stand` if exactly 1, `all_destroyed` if 0).
-   `t == tickLimit` ⇒ end `tick_limit` (draw, `winnerId: null`).
+6. **End check** (evaluated after this tick's destruction events): if any tank was destroyed
+   this tick, survivors ≤ 1 ⇒ end (`last_stand` if exactly 1, `all_destroyed` if 0). Survivor
+   count only decreases via destruction, so for matches starting with ≥ 2 tanks this is
+   equivalent to an unconditional per-tick check. `t == tickLimit` ⇒ end `tick_limit`
+   (draw, `winnerId: null`). Degenerate case: a match starting with ≤ 1 tank has no destruction
+   events to gate on and runs to `tick_limit`; M3 tournament scheduling must always pair
+   ≥ 2 tanks per match, so this case never arises in tournament play.
 
 ### 8.4 Tick hash (locked canonical encoding)
 
