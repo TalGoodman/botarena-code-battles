@@ -102,7 +102,7 @@ no cloud LLM APIs were used.
   `lead`, `architect`, `coder`, and `reviewer` roles, running in Docker. Each wave is a Kanban
   card; work lands on feature branches, is reviewed by the `reviewer` agent, and is merged only
   after review (never self-merged).
-- **Local retrieval:** the `@file:"tobilu/qmd"` MCP server (CPU-only) provides hybrid BM25 +
+- **Local retrieval:** the ``@tobilu/qmd`` MCP server (CPU-only) provides hybrid BM25 +
   vector search over the repository and offline `.d.ts` API declarations (Node, PixiJS v8,
   CodeMirror 6, TypeScript), so agents can ground API usage without network access.
 - **Hardware:** consumer laptop with an 8 GB VRAM GPU and 32 GB system RAM.
