@@ -1,13 +1,20 @@
-# TASKS.md — Milestone 1 decomposition
+# TASKS.md — Wave decomposition
 
-Contracts: ARCHITECTURE.md (locked). Reporting: AGENTS.md. This file is the source of truth for
-what each wave must deliver; card bodies on the kanban board carry the operative details.
+Contracts: ARCHITECTURE.md (locked). This file is the source of truth for what each wave must
+deliver; card bodies on the kanban board carry the operative details.
+
+**Status (2026-12-22): Milestone 1 COMPLETE** (Waves 1–2 merged to `main`, 92/92 tests green).
+**Milestone 2 PENDING** — wave decomposition to be created on the Kanban board.
 
 ---
 
-## Wave 1 — Core engine (card t_7a29e1cd, assignee: coder, 3 parallel subagents)
+## Milestone 1 — COMPLETE
 
-Branch: `feat/m1-core-engine`. Subagents work in disjoint package trees — no file conflicts.
+## Wave 1 — Core engine (card t_7a29e1cd, assignee: coder, 3 parallel subagents) — DONE
+
+Merged via PR #1 (`feat/m1-core-engine`). lang: golden-file compiler tests (18/18 green).
+vm: sandboxed bytecode VM with budget/resume semantics (24/24 green). sim: deterministic
+arena with tick-hash replays (15/15 green). Wave 1 gate: 57/57 passing.
 
 ### W1-A — packages/lang (BotScript compiler)
 
@@ -57,7 +64,12 @@ test passes; zero `Math.random`/clock reads (grep gate in test or lint script).
 
 ---
 
-## Wave 2 — Web client, sample bots, language reference (depends on Wave 1)
+## Wave 2 — Web client, sample bots, language reference (depends on Wave 1) — DONE
+
+Merged via PR #2 (`feat/m1-web-and-bots`). apps/web: Vite + PixiJS + CodeMirror 6 client
+(15/15 tests green); 4 sample bots in `samples/` with 10 match-integration tests (sim suite
+31/31); auto-generated `docs/language-reference.md`. Final gate: 92/92 passing
+(lang 22, vm 24, sim 31, web 15).
 
 ### W2-A — apps/web (Vite + PixiJS + CodeMirror 6)
 
@@ -94,3 +106,18 @@ language reference matches ARCHITECTURE.md exactly (no drift).
 Teams/radio, tournaments, Elo ladder, uploaded-bot sandboxing beyond local VM, arrays/structs/
 modules, step debugger, replay sharing UI, LSP, Hebrew/German docs, hardening beyond the locked
 v0 rules. See ROADMAP.md.
+
+---
+
+## Milestone 2 — Teams & communication (PENDING)
+
+Wave decomposition not yet created — to be planned on the Kanban board (teams, `radio`/`listen`
+built-ins per ROADMAP.md M2 scope).
+
+### M2 Wave 2 — Documentation rewrite (card t_0bcd6cc7, assignee: coder) — IN REVIEW
+
+- Rewrite/expand `README.md`: running instructions (derived from actual `package.json` scripts),
+  local AI & multi-agent setup, acceptance criteria.
+- Update `ROADMAP.md` (M1 complete, M2 next) and `TASKS.md` (this file) accordingly.
+- Verification: `reviewer` card verifies factual accuracy of model IDs, setup details, and
+  commands; `pnpm -r test` confirmed 92/92 locally before this branch was pushed.

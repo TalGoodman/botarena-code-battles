@@ -1,9 +1,13 @@
 # BotArena — Roadmap
 
-Milestone 1 is the only milestone under active construction. Everything below M1 is **document
+**Current status (2026-12-22): Milestone 1 is COMPLETE** — merged to `main` (PRs #1–#3), 92/92
+tests green (lang 22, vm 24, sim 31, web 15). Milestone 2 is the next milestone under planning;
+its wave decomposition will be tracked on the Kanban board. Everything below M2 is **document
 only — do not build** until a milestone card says so.
 
-## Milestone 1 — Core engine + playable web client (ACTIVE)
+## Milestone 1 — Core engine + playable web client (COMPLETE)
+
+Delivered on `feat/m1-core-engine` and `feat/m1-web-and-bots`, merged via PRs #1–#3:
 
 - BotScript v0: variables, if/else, while, functions, numbers, booleans; compiler errors with
   line/column; golden-file tests. Built-ins: `scan(angle)`, `move(speed)`, `turn(deg)`,
@@ -12,11 +16,16 @@ only — do not build** until a milestone card says so.
   (call depth 256, stack 4096).
 - Deterministic 2D arena sim: fixed-point physics, seeded RNG, tick-hash replays.
 - Web client: Vite + PixiJS renderer + CodeMirror 6 editor with BotScript highlighting;
-  local play against AI sample bots.
+  local play against four sample bots (`samples/*.bot`).
+- `docs/language-reference.md`: full BotScript v0 reference generated from the locked contract.
 - CI: install → typecheck → build → test on every PR and push to main.
 - Contracts: see ARCHITECTURE.md (locked).
 
-## Milestone 2 — Teams & communication (planned)
+## Milestone 2 — Teams & communication (NEXT — planned)
+
+Status: pending. Wave decomposition to be created on the Kanban board; documentation work for
+this milestone (README rewrite with running instructions and the local AI/multi-agent setup)
+is tracked as M2 Wave 2 and is under reviewer verification.
 
 - Teams: bots register as teams (2–4 bots per team), shared team energy pool option.
 - Team radio messages: `radio(msgIndex)` built-in + per-team message slots readable via
