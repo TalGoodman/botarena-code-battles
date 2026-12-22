@@ -45,8 +45,7 @@ pnpm -r dev
 
 The app is served at **http://localhost:5173** (only `@botarena/web` defines a `dev` script —
 `vite` — and `apps/web/vite.config.ts` pins `server.port: 5173`). Equivalent:
-`pnpm --filter @botarena/web dev`. (The root package has no `dev` script, so `pnpm -w dev`
-does not work.)
+`pnpm --filter @botarena/web dev`.
 
 ### Test
 
@@ -91,7 +90,8 @@ no cloud LLM APIs were used.
 
 - **Primary model:** `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` — Q3_K quantization, `--cpu-moe`
   (MoE experts on CPU), 65,536-token context, `q8_0` KV cache, and `draft-mtp` speculative
-  decoding. Used for the heavy implementation work (compiler, VM, sim, web app).
+  decoding. Used for the heavy architecture, implementation, and review work (compiler, VM,
+  sim, web app).
 - **Milestone 2+ model:** `unsloth/Qwen3.5-9B-GGUF` — Q4_K_M, 100% GPU-resident, used for fast
   triage and coordination. Models are hot-swapped through `llama.cpp` (`llama-server` router
   mode, `--models-max 1`).
@@ -114,16 +114,6 @@ no cloud LLM APIs were used.
 - Golden-file tests for the compiler and determinism/replay tests for the sim keep the locked
   contracts honest.
 
-## Acceptance criteria
-
-For this documentation to be trustworthy, it must satisfy:
-
-- `README.md` reflects the current repo state — no unimplemented features are documented.
-- All setup/run/build/test commands above are verified against the actual repo (`package.json`
-  scripts, `vite.config.ts`, and a real `pnpm -r test` run: 92/92 green).
-- Factual accuracy of model IDs, setup details, and commands is verified by the `reviewer` agent
-  before approval.
-
 ## BotScript v0 (quick start)
 
 ```botscript
@@ -141,4 +131,5 @@ while (true) {
 ```
 
 Full language reference: [docs/language-reference.md](docs/language-reference.md) (auto-generated
-from the locked contract); the locked contract itself lives in ARCHITECTURE.md §4–§6.
+from the locked contract); the locked contract itself lives in [ARCHITECTURE.md](ARCHITECTURE.md)
+§4–§6.
